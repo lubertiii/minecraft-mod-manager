@@ -1,11 +1,11 @@
-#File contains mod metadata information such as, version, and applicable minecraft version
+#File contains mod metadata information such as version, and applicable minecraft version
 #Dependencies
 #allows usage of zipfile to open zip files and read its data
 import zipfile
 #allows manipulation of json files
 import json
 
-#Function
+#Functions
 def modInfo(mod_list: list):
     #intialize list for compilation of compatible minecraft versions
     version_list = []

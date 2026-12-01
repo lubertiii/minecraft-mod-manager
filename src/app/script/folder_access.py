@@ -1,8 +1,9 @@
 #File contains folder access algorithm
 #Dependencies
+from pathlib import Path
 
-#Function
-def accessFolder(folder_path):
+#Functions
+def accessFolder(folder_path: Path):
     #initialize list of file paths
     mod_list = []
     #iterate through all files in the folder

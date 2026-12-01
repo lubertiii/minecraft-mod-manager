@@ -7,7 +7,7 @@ name = "minecraft-mod-manager"
 version = "0.1.0"
 description = "A utility tool for downloading, updating, and managing Minecraft mods from CurseForge and Modrinth."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
     { name = "Aldrin Lubert Suarez Abad" }
@@ -25,7 +25,8 @@ classifiers = [
 dependencies = [
     "requests>=2.28.0",
     "click>=8.0.0",
-    "packaging>=26.3",
+    "packaging",
+    "PySide6",
 ]
 
 [project.optional-dependencies]

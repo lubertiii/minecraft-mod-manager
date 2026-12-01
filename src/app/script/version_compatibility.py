@@ -7,7 +7,7 @@ from packaging.version import Version
 #allows usage of RegEx for finding specific patterns of strings
 import re
 
-#Function
+#Functions
 def versionCompatible(compatible_version: list, minecraft_version: str):
     #initialize a list that compiles all evaluated compatibility(True or False) of each mod
     compatible_list = []
