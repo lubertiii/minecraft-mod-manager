@@ -1,41 +1,72 @@
-#Main program
-#Dependencies      
-#allows usage of functions related to the operating system     
+#MAIN PROGRAM
+#DEPENDENCIES
+# Standard Library Imports      
+#import module 'os' for operating system related functions      
 import os            
-#allows usage of functions related to folder/file directory paths           
-from pathlib import Path        
-#allows usage of the accessFolder, modInfo, and versionCompatible function
-from script import folder_access, mod_info, version_compatibility
-#From PySide6, go to QtWidgets and import QApplication
-from PySide6.QtWidgets import QApplication
-#import the Custom Main Window for the app
-from components.mainwindow import ModManagerMainWindow
-#import sys for command line arguments
+
+#import module(directory) sys
+#allows the application to accept command line arguments when executed
 import sys
-#import left and right panels of main window widget
+
+#from module(directory) pathlib, import Path class 
+#to allow usage of functions related to folder/file directory paths         
+from pathlib import Path    
+
+#Third Party Imports
+#From module(directory) PySide6, access module(directory) QtWidgets and import QApplication class
+#allows access to Pyside6 Widget QApplication which is the main class for any PySide6 application
+from PySide6.QtWidgets import QApplication
+
+#Local Imports
+#from module(directory) components, access module(directory) mainwindow and import ModManagerMainWindow class
+#allows usage of custom main window class for the mod manager application
+from components.mainwindow import ModManagerMainWindow
+
+#from module(directory) components, access module(directory) panelwidgets and import PanelWidget class
+#allows usage of custom panel widget(left & right panels) class for the mod manager application
 from components.panelwidgets import PanelWidget
+
 #import groupbox
 from components.groupbox import ModManagerGroupBox
+
 #import widget slots
 from script.widgetslots import ModManagerSlots
 
-#Variables
-#PySide related
-#instantiate the app itself and allow it to use command line arguments (sys)
+#from module(directory) script, import folder_access, mod_info, version_compatibility
+#allows usage of accessFolder, modInfo, and versionCompatible functions
+from script import folder_access, mod_info, version_compatibility
+
+
+#VARIABLES
+#PySide6 related
+#instantiate the app itself and allow it to accept command line arguments (sys)
 app = QApplication(sys.argv)
 
 #Widget Groups
+#Left Panel Group
+#Group A (Target Configuration)
+#get group A left panel groupbox widget from ModManagerGroupBox
 group_A_left = ModManagerGroupBox().groupALeft()
+#Group B (Filter & Cleanup)
+#get group B left panel groupbox widget from ModManagerGroupBox
 group_B_left = ModManagerGroupBox().groupBLeft()
+
+#Right Panel Group
+#Group A (Mod Inventory)
+#get group A right panel groupbox widget from ModManagerGroupBox
 group_A_right = ModManagerGroupBox().groupARight()
 
 #Panels
+#get the left panel widget from PanelWidget which contains the group A and group B left panel groupbox widgets
 left_panel_widgets = PanelWidget().leftPanel(group_A= group_A_left, group_B= group_B_left)
+#get the right panel widget from PanelWidget which contains the group A right panel groupbox widget
 right_panel_widgets = PanelWidget().rightPanel(group_A= group_A_right)
 
+#Main Window
 #create the main window containing the left and right panel widgets
 main_window = ModManagerMainWindow(left_panel= left_panel_widgets, right_panel= right_panel_widgets)
 
+#Interactive Widget Slots
 #initialize the widget (buttons, line edits, combo boxes) slots class into a variable so it won't get deleted as the app is executed
 widget_slots = ModManagerSlots(group_a_left= group_A_left, group_b_left= group_B_left, group_a_right= group_A_right)
 
@@ -45,12 +76,12 @@ username = os.getlogin()
 #get the path of .minecraft/mods folder  
 folder_path = Path(fr"C:\Users\{username}\AppData\Roaming\.minecraft\mods")
 
-#Main execution block
+#MAIN EXECUTION BLOCK
 if __name__ == "__main__":
-    #PySide Related
+    #PySide6 Related
     #display the window UI
     main_window.show()
-    #allow interaction with app
+    #executes app loop to allow interaction with app
     app.exec()
 
     #Data Related

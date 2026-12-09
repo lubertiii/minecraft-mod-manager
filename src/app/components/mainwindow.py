@@ -1,14 +1,20 @@
-#File for Main Window Widget
-#Dependencies
-#Within the PySide6 library, go to QtWidgets folder and import QMainWindow
+#FILE FOR MAIN WINDOW WIDGET
+#DEPENDENCIES
+#Third Party Imports
+#from the module(directory) PySide6, access QtWidgets folder and import QMainWindow & QHBoxLayout
+#allows usage of QMainWindow and QHBoxLayout class
 from PySide6.QtWidgets import QMainWindow, QHBoxLayout
-#import PanelWidget
+
+#Local Imports
+#from the directory of the current file, access "panelwidgets" file and import PanelWidget
+#allows usage of PanelWidget class
 from .panelwidgets import PanelWidget
 
-#Classes
+#CLASSES
 #Create a Custom Main Window using class but also inherits QMainWindow attributes
 class ModManagerMainWindow(QMainWindow):
     #initiates self variable which can be used to refer to the ModManagerMainWindow class
+    #also takes in the panel widget parameters and parent
     def __init__(self, left_panel: PanelWidget, right_panel: PanelWidget, parent= None):
         #calls the QMainWindow class to allow CustomMainWindow to inherit all of its attributes
         super().__init__(parent)

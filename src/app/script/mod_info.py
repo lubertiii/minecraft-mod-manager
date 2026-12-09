@@ -1,12 +1,15 @@
-#File contains mod metadata information such as version, and applicable minecraft version
-#Dependencies
+#FILE FOR EXTRACTING MOD INFO FROM .JAR FILES
+#DEPENDENCIES
+#Standard Library Imports
 #allows usage of zipfile to open zip files and read its data
 import zipfile
+
 #allows manipulation of json files
 import json
 
-#Functions
-def modInfo(mod_list: list):
+#FUNCTIONS
+#method to extract mod info from .jar files and return a list containing the compatible minecraft versions for each mod
+def modInfo(mod_list: list) -> list:
     #intialize list for compilation of compatible minecraft versions
     version_list = []
     #iterate through each mod file path
@@ -29,11 +32,11 @@ def modInfo(mod_list: list):
     
     return version_list
 
-def convert(raw_minecraft_version):
+#helper method to convert the raw minecraft version output from a list into a string data type
+def convert(raw_minecraft_version: str|list) -> str:
     #check if the version value is in string data type or list, if it is a list, convert the list into a string 
-    if isinstance(raw_minecraft_version, str):
-        #if the value is a string, just return the value without changing it
-        return raw_minecraft_version
-    else:
+    if isinstance(raw_minecraft_version, list):
         #if the value is a list, convert it into a string by joining the elements inside the list
-        return ",".join(raw_minecraft_version)
+        return ",".join(raw_minecraft_version)    
+    #if the value is a string, just return the value without changing it
+    return raw_minecraft_version

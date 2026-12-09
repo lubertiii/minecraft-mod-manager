@@ -1,13 +1,20 @@
-#File for determining if the minecraft version to be run is compatible to the version of installed mods
-#Dependencies
-#allows usage of SpecifierSet which evaluates version compatibility properly from version formats
-from packaging.specifiers import SpecifierSet
-#allows usage of Version which turns a string into a version that can be recognized by SpecifierSet
-from packaging.version import Version
+#FILE FOR EVALUATING VERSION COMPATIBILITY OF MODS WITH CHOSEN MINECRAFT VERSION
+#DEPENDENCIES
+#Standard Library Imports
 #allows usage of RegEx for finding specific patterns of strings
 import re
 
-#Functions
+#Third Party Imports
+#from module(directory) packaging, import SpecifierSet class
+#allows usage of SpecifierSet which evaluates version compatibility properly from version formats
+from packaging.specifiers import SpecifierSet
+
+#from module(directory) packaging, import Version class
+#allows usage of Version which turns a string into a version that can be recognized by SpecifierSet
+from packaging.version import Version
+
+#FUNCTIONS
+#method to evaluate if the compatible minecraft versions of each mod is compatible with the desired minecraft version
 def versionCompatible(compatible_version: list, minecraft_version: str):
     #initialize a list that compiles all evaluated compatibility(True or False) of each mod
     compatible_list = []
@@ -31,6 +38,7 @@ def versionCompatible(compatible_version: list, minecraft_version: str):
 
     return compatible_list
 
+#helper method to identify the variant of unsupported version format and clean it according to standards of SpecifierSet
 def identifyVariant(each_compatible_version: str):
     #get versions with (-alpha., -beta.)
     pre_release_1 = re.search(r"-(alpha|beta)\.", each_compatible_version, re.IGNORECASE)
