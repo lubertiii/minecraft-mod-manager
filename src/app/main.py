@@ -1,16 +1,9 @@
 #MAIN PROGRAM
 #DEPENDENCIES
-# Standard Library Imports      
-#import module 'os' for operating system related functions      
-import os            
-
+# Standard Library Imports                 
 #import module(directory) sys
 #allows the application to accept command line arguments when executed
-import sys
-
-#from module(directory) pathlib, import Path class 
-#to allow usage of functions related to folder/file directory paths         
-from pathlib import Path    
+import sys   
 
 #Third Party Imports
 #From module(directory) PySide6, access module(directory) QtWidgets and import QApplication class
@@ -18,24 +11,21 @@ from pathlib import Path
 from PySide6.QtWidgets import QApplication
 
 #Local Imports
-#from module(directory) components, access module(directory) mainwindow and import ModManagerMainWindow class
+#from module(directory) components, access "mainwindow" file and import ModManagerMainWindow class
 #allows usage of custom main window class for the mod manager application
 from components.mainwindow import ModManagerMainWindow
 
-#from module(directory) components, access module(directory) panelwidgets and import PanelWidget class
+#from module(directory) components, access "panelwidgets" file and import PanelWidget class
 #allows usage of custom panel widget(left & right panels) class for the mod manager application
 from components.panelwidgets import PanelWidget
 
-#import groupbox
+#from module(directory) components, access "groupbox" file and import ModManagerGroupBox class
+#allows usage of custom groupbox for the mod manager app
 from components.groupbox import ModManagerGroupBox
 
-#import widget slots
+#from module(directory) script, access "widgetslots" file and import ModManagerSlots
+#imports all the interactive widget slots to be connected to its widget signals
 from script.widgetslots import ModManagerSlots
-
-#from module(directory) script, import folder_access, mod_info, version_compatibility
-#allows usage of accessFolder, modInfo, and versionCompatible functions
-from script import folder_access, mod_info, version_compatibility
-
 
 #VARIABLES
 #PySide6 related
@@ -70,12 +60,6 @@ main_window = ModManagerMainWindow(left_panel= left_panel_widgets, right_panel= 
 #initialize the widget (buttons, line edits, combo boxes) slots class into a variable so it won't get deleted as the app is executed
 widget_slots = ModManagerSlots(group_a_left= group_A_left, group_b_left= group_B_left, group_a_right= group_A_right)
 
-#Data Related
-#gets the username of the current user
-username = os.getlogin()
-#get the path of .minecraft/mods folder  
-folder_path = Path(fr"C:\Users\{username}\AppData\Roaming\.minecraft\mods")
-
 #MAIN EXECUTION BLOCK
 if __name__ == "__main__":
     #PySide6 Related
@@ -83,19 +67,3 @@ if __name__ == "__main__":
     main_window.show()
     #executes app loop to allow interaction with app
     app.exec()
-
-    #Data Related
-    #minecraft version to be run
-    minecraft_version = "26.3"
-    #get all mods and its file path, store it in a list called mod_list
-    mod_list = folder_access.accessFolder(folder_path)
-    #get the minecraft version it is compatible with, store it in a list called version_list
-    version_list = mod_info.modInfo(mod_list)
-    #compile all evaluated compatibility of mods in a list called compatible_list
-    compatible_list = version_compatibility.versionCompatible(version_list, minecraft_version)
-    i = 0
-    for compatible in compatible_list:    
-        #mod_name = re.search(r"\\([^\\]+)\.jar$", str(mod_list[i]))
-        #print(f"{mod_name.group(1)}: {compatible}")
-        print(f"Compatible?: {compatible}")
-        i += 1

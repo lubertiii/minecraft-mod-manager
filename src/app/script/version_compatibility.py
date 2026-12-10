@@ -15,28 +15,35 @@ from packaging.version import Version
 
 #FUNCTIONS
 #method to evaluate if the compatible minecraft versions of each mod is compatible with the desired minecraft version
-def versionCompatible(compatible_version: list, minecraft_version: str):
+def versionCompatible(mod_information: list[dict], minecraft_version: str):
     #initialize a list that compiles all evaluated compatibility(True or False) of each mod
     compatible_list = []
     #initialize minecraft_version inside Version for it to be recognized by SpecifierSet
     version_requirement = Version(minecraft_version)
     #iterate through each version compatibility of compatible version list
-    for each_compatible_version in compatible_version:
+    for each_mod_info in mod_information:
+        #extract the compatible minecraft version for each mod in the dictionary
+        #setting the default type to string("") to tell get() that every key(Minecraft Version) value is a string
+        compatible_version = each_mod_info.get("Minecraft Version", "")
+
         #identify the variant of unsupported format and clean it according to standards of SpecifierSet, store inside clean_compatible_version
-        clean_compatible_version = identifyVariant(each_compatible_version)
+        clean_compatible_version = identifyVariant(compatible_version)
         #recheck if version format is already clean, if not, clean it again
         if '~' in clean_compatible_version:
             #repeat identifying variant of unsupported format and clean it again
             clean_compatible_version = identifyVariant(clean_compatible_version)
+        
         #initialize the clean version inside SpecifierSet to standardize it and allow for correct version compatibility evaluation
         standardized_compatible_version = SpecifierSet(clean_compatible_version.replace(" ", ","), prereleases= True)
         #Evaluate if desired version of minecraft is compatible with each mod inside .minecraft/mods folder
         if version_requirement in standardized_compatible_version:
-            compatible_list.append(True)
+            #compatible_list.append(True)
+            each_mod_info["Version Compatibility"] = "Compatible"
         else:
-            compatible_list.append(False)
+            #compatible_list.append(False)
+            each_mod_info["Version Compatibility"] = "Incompatible"
 
-    return compatible_list
+    return mod_information
 
 #helper method to identify the variant of unsupported version format and clean it according to standards of SpecifierSet
 def identifyVariant(each_compatible_version: str):

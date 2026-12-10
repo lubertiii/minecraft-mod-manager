@@ -11,15 +11,19 @@ from PySide6.QtWidgets import QGroupBox, QHBoxLayout, QVBoxLayout, QLineEdit
 #Local Imports
 #from the directory of the current file, acccess the file "pushbutton" and import the ModManagerPushButton class
 #allows usage of custom push button widget for the mod manager application
-from .pushbutton import ModManagerPushButton
+from . pushbutton import ModManagerPushButton
 
 #from the directory of the current file, access the file "labels" and import the ModManagerLabel class
 #allows usage of custom label widget for the mod manager application
-from .labels import ModManagerLabel
+from . labels import ModManagerLabel
 
 #from the directory of the current file, access the file "combobox" and import the ModManagerComboBox class
 #allows usage of custom combobox widget for the mod manager application
-from .combobox import ModManagerComboBox
+from . combobox import ModManagerComboBox
+
+#from the directory of the current file, access the file "custom_table" and import the ModManagerTable class
+#allows usage of the custom table widget for the mod manager application
+from . custom_table import ModManagerTable
 
 #CLASSES
 #create a class for the custom groupbox widget for the mod manager app, inheriting from QGroupBox
@@ -37,7 +41,7 @@ class ModManagerGroupBox(QGroupBox):
         #Group A Main Layout
         group_A_layout = QVBoxLayout()
 
-        #Group A1
+        #Group A1 (MODS FOLDER Label, Folder Path Line Edit, BROWSE & REFRESH LIST Button)
         #rows & columns
         group_A1_row = QHBoxLayout()
         group_A1_column = QVBoxLayout()
@@ -69,7 +73,7 @@ class ModManagerGroupBox(QGroupBox):
         group_A1_column.addWidget(self.folder_path_display)
         group_A1_column.addLayout(group_A1_row)
 
-        #Group A2
+        #Group A2 (MINECRAFT VERSION Label & Version Input Line Edit)
         #rows & columns
         group_A2_column = QVBoxLayout()
         group_A2_column.setSpacing(8)
@@ -93,7 +97,7 @@ class ModManagerGroupBox(QGroupBox):
         group_A2_column.addWidget(self.mc_version_input)
         group_A2_column.addWidget(self.version_verify_button)
 
-        #Group A3
+        #Group A3 (MOD LOADER Label & Combo Box)
         #rows & columns
         group_A3_column = QVBoxLayout()
         group_A3_column.setSpacing(8)
@@ -135,7 +139,7 @@ class ModManagerGroupBox(QGroupBox):
         #Group B Main Layout
         group_B_layout = QVBoxLayout()
 
-        #Group B1
+        #Group B1 (SHOW BY STATUS Label & Combo Box)
         #rows & columns
         group_B1_column = QVBoxLayout()
 
@@ -154,7 +158,7 @@ class ModManagerGroupBox(QGroupBox):
         group_B1_column.addWidget(B1_label)
         group_B1_column.addWidget(self.status_combobox)
 
-        #Group B2
+        #Group B2 (MOVE INCOMPATIBLE MODS & CHECK ONLINE Buttons)
         #rows & columns
         group_B2_column = QVBoxLayout()
 
@@ -190,7 +194,7 @@ class ModManagerGroupBox(QGroupBox):
         #Group AR Main Layout
         group_AR_layout = QVBoxLayout()
 
-        #Group AR1
+        #Group AR1 (Mod Count Indicator Labels)
         #rows & columns
         group_AR1_row = QHBoxLayout()
 
@@ -208,16 +212,14 @@ class ModManagerGroupBox(QGroupBox):
         group_AR1_row.addWidget(self.AR1_Incompatible_label)
         group_AR1_row.addWidget(self.AR1_Mod_Loader_Incompatible_label)
 
-        #Group AR2
-        #rows & columns
-        group_AR2_column = QVBoxLayout()
-
+        #Group AR2 (Mod Inventory Display Table)
         #Widgets
-
-        #AR2 arrangement
+        #create the custom table widget
+        self.AR2_display_table = ModManagerTable(parent= self)
 
         #Group AR layout arrangement
         group_AR_layout.addLayout(group_AR1_row)
+        group_AR_layout.addWidget(self.AR2_display_table)
 
         #set main group AR layout
         self.setLayout(group_AR_layout)

@@ -14,6 +14,8 @@ from pathlib import Path
 #allows usage of custom groupbox class for the mod manager application
 from components.groupbox import ModManagerGroupBox
 
+from components.custom_table import ModManagerTable
+
 #from the current directory of this file, access the file "folder_access" and import the accessFolder function
 #allows usage of accessFolder function
 from . folder_access import accessFolder
@@ -32,19 +34,26 @@ class ModManagerSlots:
     #initialize the class with the groupbox widgets from the left and right panels
     def __init__(self, group_a_left: ModManagerGroupBox, group_b_left: ModManagerGroupBox, group_a_right: ModManagerGroupBox):
         #store the groupbox widgets as instance variables for later use
-        self.group_a_left = group_a_left
-        self.group_b_left = group_b_left
+        self.group_a_left  = group_a_left
+        self.group_b_left  = group_b_left
         self.group_a_right = group_a_right
+
+        #or access the widgets directly from the passed groupboxes
+        self.browse_button         = group_a_left.browse_button 
+        self.refresh_button        = group_a_left.refresh_button
+        self.version_verify_button = group_a_left.version_verify_button
+        self.mod_loader_combobox   = group_a_left.mod_loader_combobox
+        self.table                 = group_a_right.AR2_display_table
 
         #connect the signals (button clicks, text changes, etc.) to their respective slots (functions)
         self.connectSignals()
 
     #method to connect all the signals (button clicks, text changes, etc.) to their respective slots (functions)
     def connectSignals(self):
-        self.group_a_left.browse_button.clicked.connect(self.browseFolder)
-        self.group_a_left.refresh_button.clicked.connect(self.refreshList)
-        self.group_a_left.version_verify_button.clicked.connect(self.verifyCompatibility)
-        self.group_a_left.mod_loader_combobox.currentTextChanged.connect(self.updateModLoader)
+        self.browse_button.clicked.connect(self.browseFolder)
+        self.refresh_button.clicked.connect(self.refreshList)
+        self.version_verify_button.clicked.connect(self.verifyCompatibility)
+        self.mod_loader_combobox.currentTextChanged.connect(self.updateModLoader)
 
     #Group A (Left) methods
     #Group A1
@@ -62,7 +71,8 @@ class ModManagerSlots:
             #update the line edit with the folder path
             self.group_a_left.folder_path_display.setText(self.folder_path)
             #get list of mods and update the mod count in the right panel
-            self.getModList()
+            mod_info = self.getMods()
+            ModManagerTable.populateTable(self.table, mod_info)
 
     #Slot for REFRESH LIST button, Signal: clicked
     #refresh the list of mods to the updated count
@@ -70,17 +80,22 @@ class ModManagerSlots:
         #verify if a folder was selected
         if self.folder_path:
             #get list of mods and update the mod count in the right panel
-            self.getModList()
+            mod_info = self.getMods()
+            ModManagerTable.populateTable(self.table, mod_info)
 
     #helper method to get the list of mods and update the mod count in the right panel
-    def getModList(self):
+    def getMods(self):
         #get all file path of mods, store it in a list called mod_list
         self.mod_list = accessFolder(Path(self.folder_path))
+        #get mod information for each mod
+        mod_info_list = modInfo(self.mod_list)
         #get total number of mods
         self.mod_total_count = len(self.mod_list)
         #update mod count in the right panel with total number 
         #while resetting compatible and incompatible counts to 0 since compatibility has not been verified yet
         self.updateModCount(self.mod_total_count, compatible_num= 0, incompatible_num= 0)
+
+        return mod_info_list
 
     #Group A2
     #Slot for VERIFY MOD COMPATIBILITY button, Signal: clicked
@@ -91,16 +106,17 @@ class ModManagerSlots:
         #verify if a Minecraft version was specified
         if mc_version:
             #get the compatible minecraft version for each mod, store it in a list called version_list
-            compatible_mc_version_list = modInfo(self.mod_list)
+            self.mod_info_list = modInfo(self.mod_list)
             #get the compatibility result for each mod and store it in a list called verification_result_list
-            verification_result_list = versionCompatible(compatible_mc_version_list, mc_version)
+            self.updated_mod_info_list = versionCompatible(self.mod_info_list, mc_version)
 
             #count the number of compatible and incompatible mods
-            compatible_count = verification_result_list.count(True)
-            incompatible_count = verification_result_list.count(False)
+            compatible_count   = sum(1 for each_mod in self.updated_mod_info_list if each_mod.get("Version Compatibility") == "Compatible")
+            incompatible_count = sum(1 for each_mod in self.updated_mod_info_list if each_mod.get("Version Compatibility") == "Incompatible")
 
         #Update the mod count in the right panel together with the compatible and incompatible counts
         self.updateModCount(self.mod_total_count, compatible_count, incompatible_count)
+        ModManagerTable.populateTable(self.table, self.updated_mod_info_list)
 
     #Group A3
     #Slot for UPDATE MOD LOADER button, Signal: currentTextChanged
